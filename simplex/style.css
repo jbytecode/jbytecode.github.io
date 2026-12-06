@@ -1,0 +1,248 @@
+/* Simplex Solver — modern blue theme */
+
+:root {
+    --blue-50: #eff6ff;
+    --blue-100: #dbeafe;
+    --blue-200: #bfdbfe;
+    --blue-300: #93c5fd;
+    --blue-400: #60a5fa;
+    --blue-500: #3b82f6;
+    --blue-600: #2563eb;
+    --blue-700: #1d4ed8;
+    --blue-800: #1e40af;
+    --blue-900: #1e3a8a;
+    --slate-500: #64748b;
+    --slate-700: #334155;
+
+    --surface: #ffffff;
+    --text: var(--slate-700);
+    --heading: var(--blue-900);
+    --border: var(--blue-100);
+    --radius-sm: 8px;
+    --radius: 14px;
+    --shadow-sm: 0 1px 2px rgb(30 58 138 / 0.06);
+    --shadow: 0 1px 3px rgb(30 58 138 / 0.08), 0 8px 24px rgb(30 58 138 / 0.08);
+    --ring: 0 0 0 4px rgb(59 130 246 / 0.2);
+    --transition: 160ms ease;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: clamp(16px, 4vw, 40px);
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text);
+    background:
+        radial-gradient(1200px 600px at 0% 0%, rgb(147 197 253 / 0.35), transparent 60%),
+        radial-gradient(1000px 500px at 100% 0%, rgb(96 165 250 / 0.25), transparent 60%),
+        linear-gradient(180deg, var(--blue-50) 0%, #f8fbff 100%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+}
+
+body > * {
+    max-width: 1100px;
+    margin-inline: auto;
+}
+
+/* Cards */
+fieldset {
+    margin-block: 0 28px;
+    padding: 24px clamp(16px, 3vw, 32px) 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+legend {
+    padding: 6px 14px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #fff;
+    background: linear-gradient(135deg, var(--blue-600), var(--blue-800));
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Form controls */
+label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--heading);
+}
+
+textarea,
+select {
+    font: inherit;
+    color: var(--text);
+    background-color: var(--blue-50);
+    border: 1px solid var(--blue-200);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0b1530;
+    resize: vertical;
+}
+
+textarea::placeholder {
+    color: var(--slate-500);
+    font-weight: 500;
+}
+
+select {
+    min-width: 200px;
+    padding: 10px 40px 10px 14px;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    font-weight: 700;
+    color: #0b1530;
+}
+
+textarea:hover,
+select:hover {
+    border-color: var(--blue-300);
+}
+
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--blue-500);
+    background-color: #fff;
+    box-shadow: var(--ring);
+}
+
+/* Buttons */
+button {
+    margin-top: 20px;
+    margin-right: 10px;
+    padding: 12px 22px;
+    font: inherit;
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition);
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:focus-visible {
+    outline: none;
+    box-shadow: var(--ring);
+}
+
+#buildBtn {
+    color: #fff;
+    background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+    box-shadow: 0 4px 14px rgb(37 99 235 / 0.3);
+}
+
+#buildBtn:hover {
+    box-shadow: 0 8px 22px rgb(37 99 235 / 0.4);
+}
+
+#solveBtn {
+    color: #fff;
+    background: linear-gradient(135deg, var(--blue-700), var(--blue-900));
+    box-shadow: 0 4px 14px rgb(30 58 138 / 0.3);
+}
+
+#solveBtn:hover {
+    box-shadow: 0 8px 22px rgb(30 58 138 / 0.4);
+}
+
+#cleanBtn {
+    color: var(--blue-700);
+    background: var(--blue-50);
+    border-color: var(--blue-200);
+}
+
+#cleanBtn:hover {
+    background: var(--blue-100);
+    border-color: var(--blue-300);
+}
+
+/* Status */
+#status {
+    padding: 14px 18px;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--blue-800);
+    background: rgb(219 234 254 / 0.7);
+    border: 1px solid var(--blue-200);
+    border-left: 4px solid var(--blue-500);
+    border-radius: var(--radius-sm);
+    backdrop-filter: blur(6px);
+}
+
+/* Output areas */
+#mathProblemOutput,
+#solutionOutput {
+    overflow-x: auto;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    margin-top: 16px;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+    padding: 10px 14px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    font-weight: 600;
+    color: #fff;
+    background: var(--blue-700);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:nth-child(even) td {
+    background-color: var(--blue-50);
+}
+
+tbody tr:hover td {
+    background-color: var(--blue-100);
+}
