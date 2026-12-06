@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Easy Online MCDM</title>
-    <script src="./main.js" defer></script>
+    <script src="./target/scala-3.10.1/mcdm-fastopt.js" defer></script>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="favicon.png">
 </head>
@@ -98,16 +98,16 @@ A3,0.1, 0.2, 0.3, 0.4, 0.5
             </p>
             <label for="select_weight_method">Select weighting method:</label>
             <select id="select_weight_method">
-                <option value="0">Equal weights</option>
-                <option value="1">Entropy method</option>
-                <option value="2">Critic method</option>
-                <option value="3">Standard deviation method (SD)</option>
-                <option value="4">Merec method</option>
-                <option value="5">Cilos method</option>
-                <option value="6">Idocriw method</option>
-                <option value="7">Lopcow method</option>
-                <option value="8">Gini coefficient method</option>
-                <option value="9">Custom weights</option>
+                <option value="weights_equal">Equal weights</option>
+                <option value="weights_entropy">Entropy method</option>
+                <option value="weights_critic">Critic method</option>
+                <option value="weights_sd">Standard deviation method (SD)</option>
+                <option value="weights_merec">Merec method</option>
+                <option value="weights_cilos">Cilos method</option>
+                <option value="weights_idocriw">Idocriw method</option>
+                <option value="weights_lopcow">Lopcow method</option>
+                <option value="weights_gini">Gini coefficient method</option>
+                <option value="weights_custom">Custom weights</option>
             </select>
             <button id="button_generate_weights">Generate Weights</button>
         </div>
