@@ -1,0 +1,221 @@
+/* Newton-Raphson — modern look and feel */
+
+:root {
+  --bg: #f0f6ff;
+  --surface: #ffffff;
+  --text: #0c2340;
+  --muted: #4a6a8f;
+  --border: #d3e3f8;
+  --accent: #1d6fe0;
+  --accent-hover: #1558b8;
+  --accent-soft: rgba(29, 111, 224, 0.12);
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(12, 35, 64, 0.05), 0 8px 24px rgba(12, 35, 64, 0.07);
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #08131f;
+    --surface: #0f1f33;
+    --text: #e3efff;
+    --muted: #8badd6;
+    --border: #1d3555;
+    --accent: #5aa2ff;
+    --accent-hover: #8cbfff;
+    --accent-soft: rgba(90, 162, 255, 0.16);
+    --shadow: 0 1px 2px rgba(2, 10, 20, 0.4), 0 8px 24px rgba(2, 10, 20, 0.45);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 2.5rem 1rem 4rem;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 500px at 10% -10%, var(--accent-soft), transparent 60%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Page header */
+header {
+  max-width: 900px;
+  margin: 0 auto 2rem;
+}
+
+header h1 {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Cards */
+fieldset {
+  max-width: 900px;
+  margin: 0 auto 1.5rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+legend + * {
+  clear: both;
+}
+
+/* Form controls */
+select,
+input[type="number"] {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+select {
+  width: 100%;
+  cursor: pointer;
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234a6a8f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+}
+
+input[type="number"] {
+  width: 9rem;
+  margin-right: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+select:focus,
+input[type="number"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+input[type="button"] {
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 10px;
+  padding: 0.65rem 1.6rem;
+  cursor: pointer;
+  box-shadow: 0 4px 14px var(--accent-soft);
+  transition: background 0.15s, transform 0.1s;
+}
+
+input[type="button"]:hover {
+  background: var(--accent-hover);
+}
+
+input[type="button"]:active {
+  transform: translateY(1px);
+}
+
+input[type="button"]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+/* Function definition */
+#divFunctionDefinition {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--accent-soft);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+#divFunctionDefinition:empty {
+  display: none;
+}
+
+/* Steps */
+#divSteps {
+  overflow-x: auto;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+#divSteps:empty::before {
+  content: "Pick a function and an initial point, then press Solve.";
+  font-weight: 400;
+  font-style: italic;
+}
+
+#divSteps mjx-container[display="true"] {
+  margin: 0.5rem 0 1rem !important;
+  padding: 0.75rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-weight: 400;
+}
+
+#divSteps br {
+  display: none;
+}
+
+#divSteps p {
+  margin: 0.5rem 0;
+  font-weight: 700;
+  color: var(--accent-hover);
+}
+
+/* Small screens */
+@media (max-width: 560px) {
+  fieldset {
+    padding: 1.1rem;
+  }
+
+  input[type="number"] {
+    width: calc(50% - 0.3rem);
+    margin: 0 0 0.6rem;
+  }
+
+  input[type="number"] + input[type="number"] {
+    margin-left: 0.4rem;
+  }
+
+  input[type="button"] {
+    width: 100%;
+  }
+}
