@@ -1,31 +1,72 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dollars Example</title>
-    <link rel="stylesheet" type="text/css" href="../style.css">
+    <link rel="stylesheet" href="./style.css">
     <script src="library.js" defer></script>
 </head>
 
-<body onload="init()">
-    <table style="margin: 0 auto; width: 50%;">
-        <tr>
-            <td>
-                <input id="txtStep" type="text" placeholder="Enter step" value="1000">
-                <input id="btnSimulate" type="button" value="Simulate" onclick="simulate()"></button>
-                <input id="btnReset" type="button" value="Reset" onclick="reset()"></button>
-            </td>
-        </tr>
-        <tr>
-            <td align="center">
-                <canvas id="dollarsCanvas" width="600" height="400" style="margin: 0 auto;"></canvas>
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <textarea id="txtOutput" rows="10" cols="50" style="margin: 0 auto; width: 100%;"></textarea>
-            </td>
-    </table>
+<body>
+    <fieldset>
+        <legend>Dollars Example</legend>
+        <p class="intro">
+            There are 100 people in a room and each starts with $100. At every step one person is
+            picked at random and, if they have any money, gives $1 to another randomly picked person.
+            Even though the rule is completely fair, the money spreads out into an unequal,
+            roughly exponential distribution.
+        </p>
+
+        <div class="controls">
+            <div class="field">
+                <label for="txtStep">Steps per run</label>
+                <input id="txtStep" type="number" min="1" step="1" value="1000">
+            </div>
+            <div class="field">
+                <label for="txtSpeed">Steps per frame (animation)</label>
+                <input id="txtSpeed" type="number" min="1" step="1" value="200">
+            </div>
+            <div class="buttons">
+                <button id="btnSimulate" type="button">Simulate</button>
+                <button id="btnPlay" type="button">Play</button>
+                <button id="btnReset" type="button">Reset</button>
+            </div>
+        </div>
+        <p id="status" role="status"></p>
+
+        <div class="stats">
+            <div><span>Steps</span><strong id="statSteps">0</strong></div>
+            <div><span>Min</span><strong id="statMin">100</strong></div>
+            <div><span>Median</span><strong id="statMedian">100</strong></div>
+            <div><span>Max</span><strong id="statMax">100</strong></div>
+            <div><span>Broke ($0)</span><strong id="statBroke">0</strong></div>
+            <div><span>Gini</span><strong id="statGini">0.000</strong></div>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>Dollars per person</legend>
+        <label class="inline"><input id="chkSorted" type="checkbox" checked> Sort from richest to poorest</label>
+        <p id="follow" class="hint"></p>
+        <canvas id="dollarsCanvas" height="320"></canvas>
+    </fieldset>
+
+    <fieldset>
+        <legend>Distribution</legend>
+        <p class="hint">How many people hold each amount of money. Each block is one person, in the same
+            colour as above. The dashed line is the exponential distribution with mean $100 that the
+            simulation approaches.</p>
+        <canvas id="histCanvas" height="280"></canvas>
+    </fieldset>
+
+    <fieldset>
+        <legend>Raw values</legend>
+        <textarea id="txtOutput" rows="6" readonly></textarea>
+    </fieldset>
+
+    <div id="tooltip" hidden></div>
 </body>
 
 </html>

@@ -1,0 +1,291 @@
+/* Dollars Example — modern blue theme (same palette as simplex) */
+
+:root {
+    --blue-50: #eff6ff;
+    --blue-100: #dbeafe;
+    --blue-200: #bfdbfe;
+    --blue-300: #93c5fd;
+    --blue-400: #60a5fa;
+    --blue-500: #3b82f6;
+    --blue-600: #2563eb;
+    --blue-700: #1d4ed8;
+    --blue-800: #1e40af;
+    --blue-900: #1e3a8a;
+    --slate-500: #64748b;
+    --slate-700: #334155;
+
+    --surface: #ffffff;
+    --text: var(--slate-700);
+    --heading: var(--blue-900);
+    --border: var(--blue-100);
+    --radius-sm: 8px;
+    --radius: 14px;
+    --shadow-sm: 0 1px 2px rgb(30 58 138 / 0.06);
+    --shadow: 0 1px 3px rgb(30 58 138 / 0.08), 0 8px 24px rgb(30 58 138 / 0.08);
+    --ring: 0 0 0 4px rgb(59 130 246 / 0.2);
+    --transition: 160ms ease;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: clamp(16px, 4vw, 40px);
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text);
+    background:
+        radial-gradient(1200px 600px at 0% 0%, rgb(147 197 253 / 0.35), transparent 60%),
+        radial-gradient(1000px 500px at 100% 0%, rgb(96 165 250 / 0.25), transparent 60%),
+        linear-gradient(180deg, var(--blue-50) 0%, #f8fbff 100%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+}
+
+body > * {
+    max-width: 1100px;
+    margin-inline: auto;
+}
+
+/* Cards */
+fieldset {
+    margin-block: 0 28px;
+    padding: 24px clamp(16px, 3vw, 32px) 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+legend {
+    padding: 6px 14px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #fff;
+    background: linear-gradient(135deg, var(--blue-600), var(--blue-800));
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Text */
+.intro,
+.hint {
+    margin: 0 0 16px;
+}
+
+.hint {
+    font-size: 0.95rem;
+    color: var(--slate-500);
+}
+
+/* Form controls */
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px 24px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--heading);
+}
+
+label.inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--blue-600);
+}
+
+input[type="number"],
+textarea {
+    font: inherit;
+    color: #0b1530;
+    background-color: var(--blue-50);
+    border: 1px solid var(--blue-200);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+input[type="number"] {
+    width: 200px;
+    padding: 10px 14px;
+    font-weight: 700;
+}
+
+textarea {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 0.95rem;
+    resize: vertical;
+}
+
+input[type="number"]:hover,
+textarea:hover {
+    border-color: var(--blue-300);
+}
+
+input[type="number"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--blue-500);
+    background-color: #fff;
+    box-shadow: var(--ring);
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+button {
+    padding: 11px 22px;
+    font: inherit;
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: transform var(--transition), box-shadow var(--transition), background var(--transition), opacity var(--transition);
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+button:focus-visible {
+    outline: none;
+    box-shadow: var(--ring);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#btnSimulate {
+    color: #fff;
+    background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+    box-shadow: 0 4px 14px rgb(37 99 235 / 0.3);
+}
+
+#btnPlay {
+    min-width: 96px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--blue-700), var(--blue-900));
+    box-shadow: 0 4px 14px rgb(30 58 138 / 0.3);
+}
+
+#btnReset {
+    color: var(--blue-700);
+    background: var(--blue-50);
+    border-color: var(--blue-200);
+}
+
+#btnReset:hover {
+    background: var(--blue-100);
+}
+
+/* Status */
+#status {
+    margin: 16px 0 0;
+    padding: 10px 14px;
+    font-weight: 500;
+    color: #991b1b;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #ef4444;
+    border-radius: var(--radius-sm);
+}
+
+/* Stats */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.stats div {
+    padding: 10px 14px;
+    background: var(--blue-50);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+.stats span {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--slate-500);
+}
+
+.stats strong {
+    font-size: 1.3rem;
+    color: var(--heading);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Charts */
+canvas {
+    display: block;
+    width: 100%;
+}
+
+/* Person tracking */
+#follow {
+    min-height: 1.5em;
+    color: var(--text);
+}
+
+.swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 6px;
+    vertical-align: -1px;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+}
+
+#tooltip {
+    position: fixed;
+    z-index: 10;
+    max-width: none;
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    color: #fff;
+    background: #0b1530;
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    pointer-events: none;
+}
+
+#tooltip[hidden] {
+    display: none;
+}
