@@ -1,335 +1,650 @@
-/* General Styles with Pastel Green and Blue */
+/* Easy Online MCDM
+
+   The whole look of the page is in this file. index.html and the Scala code
+   do not depend on it, except for the element ids used below.
+
+   Colors       change them in the two lists below (light and dark)
+   Layout       phone: one column; from 760px: steps 2 and 3 side by side;
+                from 1120px: steps on the left, matrix and results on the right
+   Dark theme   follows the setting of the operating system */
+
+:root {
+    color-scheme: light dark;
+
+    --ground: #eaede5;      /* behind the sheet */
+    --paper: #ffffff;       /* the steps */
+    --tint: #f5f7f1;        /* the results, table headers */
+    --ink: #151a16;         /* text, like the logo */
+    --soft: #56625a;        /* explanations */
+    --line: #d9dfd4;        /* thin lines */
+    --edge: #8b978e;        /* borders of inputs and buttons */
+    --green: #0b7446;       /* from the logo */
+    --on-green: #ffffff;    /* text on green */
+    --lime: #cdec54;        /* from the logo */
+    --shadow: rgb(20 40 28 / 0.22);
+    --valid: #e9f6c4;
+    --invalid: #ffd9d3;
+
+    --sans: system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, "DejaVu Sans Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --ground: #0c110e;
+        --paper: #141b17;
+        --tint: #1a231e;
+        --ink: #e7eee9;
+        --soft: #9eaea4;
+        --line: #2a362f;
+        --edge: #64756b;
+        --green: #57cf95;
+        --on-green: #07170f;
+        --lime: #c3e545;
+        --shadow: rgb(0 0 0 / 0.6);
+        --valid: #2c3a14;
+        --invalid: #5a1f19;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background-color: var(--ground);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
 body {
-    font-family: sans-serif;
-    line-height: 1.6;
-    margin: 20px;
-    background-color: #e0f7fa; /* Pastel Light Blue */
-    color: #333;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 0 max(12px, (100vw - 1480px) / 2) 24px;
+    background-color: var(--ground);
+    color: var(--ink);
+    font: 400 15px/1.5 var(--sans);
 }
 
-.error-message-container {
-    background-color: #ffebee; /* Very Light Pastel Red */
-    color: #d32f2f; /* Pastel Dark Red */
-    border: 1px solid #ef9a9a; /* Pastel Light Red Border */
-    border-radius: 4px;
-    padding: 10px;
-    margin-bottom: 1em;
-    font-size: 1.1em;
+:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
 }
 
-.toggle-button {
-    background: none;
-    border: 1px solid #64b5f6; /* Pastel Blue */
-    color: #64b5f6; /* Pastel Blue */
-    font-size: 1.2em;
-    cursor: pointer;
-    margin-right: 5px;
-    padding: 0;
-    line-height: 1;
-    font-family: monospace;
-  }
+/* Header: the logo and the title */
 
-  .store-button {
-    background-color: #2bda91; /* Pastel Blue */
-    color: #fff;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 1em;
-    transition: background-color 0.3s ease;
-  }
-
-h1, h2, h3 {
-    color: #2e7d32; /* Pastel Dark Green */
-    margin-top: 2em;
-    margin-bottom: 1em;
-    line-height: 1.2;
+body > table,
+body > table tbody {
+    display: block;
 }
 
-h1 {
-    font-size: 2.5em;
+body > table tr {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 0 12px;
 }
 
-h2 {
-    font-size: 2em;
+body > table td {
+    width: auto;
+    height: auto;
+}
+
+/* The brightness turns the cream background of the logo into white, and
+   "multiply" makes white disappear on the page. The negative margins pull in
+   the empty edges of the picture, so the letters line up with the steps. */
+body > table img {
+    display: block;
+    width: 210px;
+    height: 105px;
+    margin: -22px -34px -18px -37px;
+    border-radius: 0 !important;
+    object-fit: cover;
+    filter: brightness(1.18);
+    mix-blend-mode: multiply;
 }
 
 h3 {
-    font-size: 1.6em;
+    margin: 0;
+    padding-left: 20px;
+    border-left: 1px solid var(--edge);
+    color: var(--soft);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.35;
+}
+
+hr {
+    display: none;
+}
+
+/* Steps and results: one sheet, separated by thin lines */
+
+fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 18px 16px 20px;
+    border: 0;
+    border-top: 1px solid var(--line);
+    background-color: var(--paper);
+}
+
+fieldset:has(> #div_step1) {
+    border-top: 3px solid var(--ink);
+}
+
+fieldset:has(> #div_final_decmat),
+fieldset:has(#div_output_scores) {
+    background-color: var(--tint);
+}
+
+/* "float" takes the legend off the border of the fieldset */
+legend {
+    float: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    width: 100%;
+    margin: 0 0 8px;
+    padding: 0;
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+legend + * {
+    clear: both;
+}
+
+/* The - / + button sits at the right end; the whole title line is clickable */
+.toggle-button {
+    order: 1;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    min-height: 0;
+    margin-left: auto;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background-color: transparent;
+    color: var(--soft);
+    font: 400 18px/1 var(--mono);
+    cursor: pointer;
+}
+
+.toggle-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+legend:hover .toggle-button {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+/* A closed step keeps only its title */
+fieldset:has(> div[style*="none"]) > legend {
+    margin-bottom: 0;
+}
+
+/* The steps: explanation on top, the field and its button on one line.
+   The script writes "display: block" when a step is opened again,
+   so "grid" needs !important. */
+#div_step1:not([style*="none"]),
+#div_step2:not([style*="none"]),
+#div_step3:not([style*="none"]) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 10px;
+    align-items: end;
+}
+
+#div_step1 > p,
+#div_step1 > textarea,
+#div_step1 > label,
+#div_step2 > p,
+#div_step3 > p,
+#div_step3 > label {
+    grid-column: 1 / -1;
 }
 
 p {
-    margin-bottom: 1.5em;
-    padding-left: 10px; /* Add some space for the vertical line */
-    border-left: 5px solid #80cbc4; /* Pastel Teal - a blend of green and blue */
+    max-width: 72ch;
+    margin: 0;
+    color: var(--soft);
     font-size: 14px;
-    border: 1px solid #42a5f5; 
-    border-radius: 10px;
-    background-color: #e0f7fa;
 }
 
-a {
-    color: #64b5f6; /* Pastel Blue */
-    text-decoration: none;
-    transition: color 0.3s ease;
-    font-size: 1em;
-}
-
-a:hover {
-    color: #42a5f5; /* Slightly darker pastel blue on hover */
-    font-size: 1em;
-}
-
-/* Container for the Application */
-.container {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 20px;
-    background-color: #f1f8e9; /* Pastel Light Green */
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    font-size: 1em;
-}
-
-/* Form Elements */
 label {
-    display: block;
-    margin-bottom: 0.5em;
-    font-weight: bold;
-    color: #43a047; /* Pastel Green */
-    font-size: 1em;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Form elements */
+
+input[type="text"],
+select,
+textarea {
+    width: 100%;
+    min-height: 40px;
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--edge);
+    border-radius: 3px;
+    background-color: var(--paper);
+    color: var(--ink);
+    font: inherit;
 }
 
 input[type="text"],
-input[type="number"],
-input[type="email"],
-input[type="password"],
-input[type="date"],
-input[type="time"],
-select,
 textarea {
-    display: block;
-    width: calc(100% - 22px);
-    padding: 10px;
-    margin-bottom: 1.5em;
-    border: 1px solid #a7ffeb; /* Pastel Cyan (mix of green and blue) */
-    border-radius: 4px;
-    font-size: 1em;
-    box-sizing: border-box;
-    background-color: #e0f2f1;
+    font-family: var(--mono);
+    font-size: 14px;
 }
 
 input[type="text"]:focus,
-input[type="number"]:focus,
-input[type="email"]:focus,
-input[type="password"]:focus,
-input[type="date"]:focus,
-input[type="time"]:focus,
 select:focus,
 textarea:focus {
-    outline: none;
-    border-color: #64b5f6; /* Pastel Blue focus */
-    box-shadow: 0 0 5px rgba(100, 181, 246, 0.5);
-    font-size: 1em;
+    outline: 2px solid var(--green);
+    outline-offset: -1px;
 }
 
-select {
-    appearance: none;
-    background-image: url('data:image/svg+xml;charset=UTF-8,<svg fill="%2364b5f6" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>');
-    background-repeat: no-repeat;
-    background-position: right 10px center;
-    background-size: 1em;
-    padding-right: 30px;
-}
-
+/* Rows of the matrix stay on one line; the box grows with the pasted data */
 textarea {
+    min-height: 168px;
+    max-height: 300px;
+    field-sizing: content;
     resize: vertical;
-    min-height: 100px;
-    font-size: 1em;
+    overflow: auto;
+    line-height: 1.7;
+    white-space: pre;
 }
 
 /* Buttons */
+
 button {
-    background-color: #64b5f6; /* Pastel Blue */
-    color: #fff;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 4px;
+    min-height: 40px;
+    padding: 8px 16px;
+    border: 1px solid var(--edge);
+    border-radius: 3px;
+    background-color: var(--paper);
+    color: var(--ink);
+    font: 600 15px/1.2 var(--sans);
     cursor: pointer;
-    font-size: 1em;
-    transition: background-color 0.3s ease;
-    font-size: 1em;
 }
 
 button:hover {
-    background-color: #42a5f5; /* Slightly darker pastel blue on hover */
-    font-size: 1em;
+    border-color: var(--green);
+    color: var(--green);
 }
 
-button:focus {
-    outline: none;
-    box-shadow: 0 0 5px rgba(100, 181, 246, 0.5);
-    font-size: 1em;
+/* The next thing to do is the green button: first "Generate Decision Matrix",
+   and "Generate output" as soon as there is a matrix. */
+body:not(:has(#div_final_decmat table)) #button_generate_decmat,
+body:has(#div_final_decmat table) #button_evaluate,
+#dialog_button_ok {
+    border-color: var(--green);
+    background-color: var(--green);
+    color: var(--on-green);
 }
 
-button[type="submit"] {
-    font-weight: bold;
-    font-size: 1em;
+body:not(:has(#div_final_decmat table)) #button_generate_decmat:hover,
+body:has(#div_final_decmat table) #button_evaluate:hover,
+#dialog_button_ok:hover {
+    border-color: var(--ink);
+    background-color: var(--ink);
+    color: var(--paper);
 }
 
-/* Fieldsets and Legends */
-fieldset {
+/* Step 4: the table of check boxes becomes a list that fills the width */
+
+#div_step4 table {
     display: block;
-    border: 1px solid #0980b0; /* Pastel Cyan */
-    border-radius: 4px;
-    padding: 1.5em;
-    margin-bottom: 1.5em;
-    background-color: #e8f5e9; /* Very Light Pastel Green */
-    font-size: 1em;
+    margin: 12px 0 16px;
 }
 
-legend {
-    font-size: 1.1em;
-    font-weight: bold;
-    color: #43a047; /* Pastel Green */
+#div_step4 tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 6px;
+}
+
+#div_step4 tr {
+    display: contents;
+}
+
+#div_step4 td {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    min-height: 36px;
     padding: 0 10px;
-    font-size: 1.5em;
+    border: 1px solid var(--line);
+    border-radius: 3px;
 }
 
-/* Lists */
-ul, ol {
-    margin-bottom: 1.5em;
+#div_step4 label {
+    font-weight: 400;
+    cursor: pointer;
+}
+
+/* The label covers the box, so a click anywhere in it works */
+#div_step4 label::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+#div_step4 input {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: var(--green);
+}
+
+#div_step4 td:hover {
+    border-color: var(--green);
+}
+
+#div_step4 td:has(:checked) {
+    border-color: var(--lime);
+    background-color: var(--lime);
+    color: #151a16;
+}
+
+#div_step4 td:has(:checked) label {
+    font-weight: 600;
+}
+
+#div_step4 td:has(:focus-visible) {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+}
+
+#button_evaluate {
+    width: 100%;
+    min-height: 46px;
+    font-size: 16px;
+}
+
+/* Tables: the matrix, the scores and the ranks.
+   "table:has(th)" leaves out the header and the check boxes of Step 4. */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+td {
+    padding: 0;
+}
+
+table:has(th) {
+    font-variant-numeric: tabular-nums;
+}
+
+table:has(th) :is(th, td) {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+    text-align: right;
+    white-space: nowrap;
+}
+
+th {
+    color: var(--soft);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Names of criteria, methods and alternatives stay visible while a table scrolls */
+table:has(th) tr:first-child th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    border-bottom: 0;
+    background-color: var(--tint);
+    box-shadow: inset 0 -1px var(--ink);
+}
+
+table:has(th) :is(th, td):first-child {
+    position: sticky;
+    left: 0;
+    padding-left: 0;
+    background-color: var(--tint);
+    text-align: left;
+}
+
+table:has(th) tr:first-child th:first-child {
+    z-index: 2;
+}
+
+table:has(th) td:first-child {
+    font-weight: 600;
+}
+
+table:has(th) tr:hover td {
+    background-color: var(--ground);
+}
+
+/* A dark line separates the weights and the directions from the data */
+table:has(th + td) tr:nth-last-child(3) td {
+    border-bottom-color: var(--ink);
+}
+
+/* Wide tables scroll in their own box instead of widening the page.
+   The second background is a shadow at the right edge; the first one moves
+   with the table and covers the shadow when the last column is reached. */
+#div_final_decmat,
+#div_output_scores,
+#div_output_ranks {
+    overflow: auto;
+    background:
+        linear-gradient(to left, var(--tint) 40%, transparent) right / 48px 100% no-repeat local,
+        linear-gradient(to left, var(--shadow), transparent) right / 18px 100% no-repeat scroll;
+    scrollbar-width: thin;
+    scrollbar-color: var(--edge) transparent;
+}
+
+#div_output_ranks td:not(:first-child) {
+    font-size: 18px;
+    font-weight: 650;
+}
+
+/* Before there is anything to show */
+
+#div_final_decmat:not(:has(table)) {
+    color: var(--soft);
+    font-size: 14px;
+}
+
+ol {
+    margin: 8px 0 0;
     padding-left: 20px;
 }
 
 li {
-    margin-bottom: 0.5em;
+    margin-bottom: 4px;
 }
 
-/* Tables */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 1.5em;
+#div_output_scores:not(:has(table))::before,
+#div_output_ranks:not(:has(table))::before {
+    content: "Empty until the output is generated in Step 4.";
+    color: var(--soft);
+    font-size: 14px;
 }
 
-th, td {
-    border: 1px solid #a7ffeb; /* Pastel Cyan */
-    padding: 8px;
-    text-align: left;
+/* Scores and ranks are inside the output fieldset */
+
+fieldset fieldset {
+    clear: both;
+    padding: 12px 0 0;
+    border-top: 0;
+    background-color: transparent;
 }
 
-th {
-    background-color: #e0f2f7; /* Very Light Pastel Blue */
-    font-weight: bold;
-    color: #2e7d32; /* Pastel Dark Green */
+fieldset fieldset legend {
+    margin-bottom: 4px;
+    color: var(--green);
+    font-size: 15px;
 }
 
-/* Code Blocks */
-pre {
-    background-color: #f1f8e9; /* Pastel Light Green */
-    border: 1px solid #a7ffeb; /* Pastel Cyan */
-    padding: 1em;
-    border-radius: 4px;
-    overflow-x: auto;
-    font-family: monospace, monospace;
-    font-size: 0.9em;
-    line-height: 1.4;
-    margin-bottom: 1.5em;
-    color: #388e3c; /* Slightly darker pastel green for code text */
+/* Message box */
+
+dialog {
+    width: fit-content;
+    min-width: min(340px, calc(100vw - 24px));
+    max-width: min(860px, calc(100vw - 24px));
+    max-height: calc(100vh - 48px);
+    padding: 20px;
+    border: 0;
+    border-top: 3px solid var(--ink);
+    border-radius: 3px;
+    background-color: var(--tint);
+    color: var(--ink);
+    box-shadow: 0 18px 50px rgb(0 0 0 / 0.3);
 }
 
-code {
-    font-family: monospace, monospace;
-    font-size: 0.9em;
-    color: #388e3c;
+dialog::backdrop {
+    background-color: rgb(10 20 14 / 0.5);
 }
 
-/* Small Text */
-small {
-    font-size: 0.8em;
-    color: #7cb342; /* Pastel Olive Green */
+#dialog_div_content {
+    max-height: calc(100vh - 170px);
+    margin-bottom: 16px;
+    overflow: auto;
 }
 
-/* Error/Validation Messages */
-.error-message {
-    color: #e57373; /* Pastel Red */
-    font-size: 0.9em;
-    margin-top: 0.2em;
+#dialog_div_content b table {
+    font-weight: 400;
 }
 
-/* Success Messages */
-.success-message {
-    color: #81c784; /* Pastel Light Green */
-    font-size: 0.9em;
-    margin-top: 0.2em;
+#dialog_button_ok {
+    display: block;
+    min-width: 96px;
+    margin-left: auto;
 }
 
-/* Utility Classes */
-.text-center {
-    text-align: center;
+/* Custom weights: one criterion on each line */
+#dialog_div_content p:has(input) {
+    display: grid;
+    grid-template-columns: minmax(60px, 1fr) minmax(0, 220px);
+    gap: 12px;
+    align-items: center;
+    margin-top: 8px;
+    color: var(--ink);
+    font-weight: 600;
 }
 
-.mt-1 { margin-top: 1em; }
-.mb-1 { margin-bottom: 1em; }
-
-/* Wide result tables scroll inside their own box instead of widening the page.
-   A fieldset is as wide as its content by default, so it must be allowed to shrink. */
-fieldset {
-    min-width: 0;
+/* The script paints the fields "lemonchiffon" (valid) or "red" (invalid) */
+#dialog_div_content input[style*="lemonchiffon"] {
+    background-color: var(--valid) !important;
 }
 
-#div_final_decmat,
-#div_output_scores,
-#div_output_ranks {
-    overflow-x: auto;
+#dialog_div_content input[style*="red"] {
+    background-color: var(--invalid) !important;
 }
 
-/* Responsive Adjustments */
-@media (max-width: 768px) {
-    /* The method check boxes flow into as many columns as fit the screen */
-    #div_step4 table,
-    #div_step4 tbody {
-        display: flex;
-        flex-wrap: wrap;
+footer p {
+    max-width: none;
+    font-size: 13px;
+}
+
+/* Tablet: steps 2 and 3 side by side */
+
+@media (min-width: 760px) {
+    body {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        padding-inline: max(24px, (100vw - 1480px) / 2);
     }
 
-    #div_step4 tr {
-        display: contents;
+    body > * {
+        grid-column: 1 / -1;
+    }
+
+    fieldset {
+        padding: 20px 24px 24px;
+    }
+}
+
+@media (min-width: 760px) and (max-width: 1119px) {
+    fieldset:has(> #div_step2) {
+        grid-column: 1;
+    }
+
+    fieldset:has(> #div_step3) {
+        grid-column: 2;
+        border-left: 1px solid var(--line);
+    }
+}
+
+/* Desktop: steps on the left, matrix and results on the right */
+
+@media (min-width: 1120px) {
+    body {
+        grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+        grid-template-rows: auto auto auto auto 1fr auto;
+    }
+
+    body > fieldset {
+        grid-column: 1;
+    }
+
+    fieldset:has(> #div_final_decmat) {
+        grid-area: 2 / 2;
+        border-top: 3px solid var(--ink);
+    }
+
+    #div_final_decmat {
+        max-height: 440px;
+    }
+
+    body > fieldset:has(#div_output_scores) {
+        grid-area: 3 / 2 / 6;
+    }
+}
+
+/* Phone: buttons take the full width */
+
+@media (max-width: 520px) {
+    #div_step1:not([style*="none"]),
+    #div_step2:not([style*="none"]),
+    #div_step3:not([style*="none"]) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Below 16px, iPhone zooms the page when a field is tapped */
+    input[type="text"],
+    select,
+    textarea {
+        font-size: 16px;
     }
 
     #div_step4 td {
-        flex: 0 0 auto;
-        min-width: 5.5em;
-    }
-
-    .container {
-        margin: 10px;
-        padding: 15px;
-    }
-
-    input[type="text"],
-    input[type="number"],
-    input[type="email"],
-    input[type="password"],
-    input[type="date"],
-    input[type="time"],
-    select,
-    textarea {
-        width: calc(100% - 12px);
-        padding: 8px;
-    }
-
-    button {
-        padding: 8px 15px;
-        font-size: 0.9em;
+        min-height: 42px;
     }
 }
 
-hr {
-    border: 0;
-    height: 1px;
-    background-color: #268871; /* Pastel Cyan */
-    margin: 2em 0;
+/* Dark theme: the colors of the logo are inverted, and "screen" makes black disappear */
+
+@media (prefers-color-scheme: dark) {
+    body > table img {
+        filter: brightness(1.18) invert(1) hue-rotate(180deg) brightness(1.9);
+        mix-blend-mode: screen;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }
